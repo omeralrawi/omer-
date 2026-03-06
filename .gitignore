@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tolay Shopping</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#fafafa;
+direction:rtl;
+}
+
+header{
+background:black;
+color:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+}
+
+nav a{
+color:white;
+margin:10px;
+text-decoration:none;
+}
+
+.hero{
+height:400px;
+background:linear-gradient(45deg,#000,#e91e63);
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:40px;
+font-weight:bold;
+}
+
+.products{
+
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+gap:20px;
+padding:30px;
+
+}
+
+.product{
+
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+text-align:center;
+
+}
+
+.product img{
+width:100%;
+border-radius:10px;
+}
+
+.price{
+color:#e91e63;
+font-size:20px;
+}
+
+button{
+
+background:#e91e63;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:5px;
+cursor:pointer;
+
+}
+
+.cart{
+position:fixed;
+bottom:20px;
+left:20px;
+background:black;
+color:white;
+padding:15px;
+border-radius:10px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">Tolay Shopping</div>
+
+<nav>
+<a href="#">الرئيسية</a>
+<a href="#">فساتين</a>
+<a href="#">عبايات</a>
+<a href="#">أطقم</a>
+</nav>
+
+</header>
+
+<div class="hero">
+أحدث الأزياء النسائية
+</div>
+
+<section class="products">
+
+<div class="product">
+<img src="dress1.jpg">
+<h3>فستان أنيق</h3>
+<p class="price">$35</p>
+<button onclick="addCart('فستان',35)">أضف للسلة</button>
+</div>
+
+<div class="product">
+<img src="dress2.jpg">
+<h3>عباية فاخرة</h3>
+<p class="price">$40</p>
+<button onclick="addCart('عباية',40)">أضف للسلة</button>
+</div>
+
+<div class="product">
+<img src="dress3.jpg">
+<h3>طقم نسائي</h3>
+<p class="price">$30</p>
+<button onclick="addCart('طقم',30)">أضف للسلة</button>
+</div>
+
+</section>
+
+<div class="cart" onclick="checkout()">
+إتمام الطلب
+</div>
+
+<script>
+
+let cart=[]
+
+function addCart(name,price){
+
+cart.push({name,price})
+
+alert("تم إضافة المنتج")
+
+}
+
+function checkout(){
+
+if(cart.length==0){
+
+alert("السلة فارغة")
+
+return
+
+}
+
+let order="طلب جديد:%0A"
+
+cart.forEach(p=>{
+
+order+=p.name+" - "+p.price+"$%0A"
+
+})
+
+window.open("https://wa.me/9647832094120?text="+order)
+
+}
+
+</script>
+
+</body>
+
+</html>
